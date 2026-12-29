@@ -5,10 +5,12 @@ import { createHash } from 'node:crypto';
 import { crc32, deflateSync } from 'node:zlib';
 import { isZip, open, sizeOf, unzip } from '../player/player/open.js';
 import { decode } from '../player/tools/starter.mjs';
+import { packs } from '../player/dist/pixel-mascots.mjs';
 
+export { isZip };
 export const KINDS = { Animal: 'animal', Monster: 'monster', Robot: 'robot', 'Something else': 'else' };
 /* those that belong to somebody already */
-export const BUILT = ['cobble', 'rollo', 'bruno', 'gus', 'moby', 'brick', 'nimbo', 'nook', 'salty'];
+export const BUILT = [...packs.map(p => p.id), 'salty'];
 
 /* ---- pictures ---- */
 const chunk = (type, data) => {
@@ -56,7 +58,7 @@ export function png(l) {
   });
   return Buffer.concat([...out, chunk('IEND', Buffer.alloc(0))]);
 }
-const boxOf = (W, l) => {
+export const boxOf = (W, l) => {
   let [x0, x1, y0, y1] = [Infinity, 0, Infinity, 0];
   for (const px of l)
     px.forEach((c, i) => {
@@ -68,7 +70,7 @@ const boxOf = (W, l) => {
   return x1 ? { x0, y0, w: x1 - x0, h: y1 - y0 } : null;
 };
 /* pictures as the player has them (a colour or null for each pixel), cut to a box, `by` times as large, side by side if asked */
-const cut = (W, l, b, by = 1) => {
+export const cut = (W, l, b, by = 1) => {
   const w = b.w * l.length * by,
     h = b.h * by,
     data = new Uint8ClampedArray(w * h * 4);
@@ -85,11 +87,11 @@ const cut = (W, l, b, by = 1) => {
   return { w, h, data };
 };
 /* every picture of an animation, those that follow each other and are the same counted as one that stays longer */
-const played = (pack, id, wear = 'plain', most = 60) => {
+export const played = (pack, id, wear = 'plain', colour = 'own', most = 60) => {
   const l = [],
     ms = 1000 / pack.fps(id);
   for (let f = 0; f < Math.min(pack.total(id), 400); f++) {
-    const px = pack.draw(id, f, pack.dress(wear, 'own')),
+    const px = pack.draw(id, f, pack.dress(wear, colour)),
       last = l.at(-1);
     if (last && px.every((c, i) => c === last.px[i])) last.ms += ms;
     else if (l.length < most) l.push({ px, ms });
@@ -128,6 +130,7 @@ export async function look(bytes) {
   const r = await open([{ name: 'sent.mascot', bytes }], { taken: BUILT, known: BUILT, decode: read }),
     errors = r.problems.filter(p => p.level === 'error').map(p => `${p.at} ${p.text}`.trim());
   if (webp) return { problems: ['has a picture that is no PNG. Open it in the workshop and send in what that saves'] };
+  if (r.from === 'clothes') return { problems: ['holds clothes and no mascot. There is another form for clothes, use that one'] };
   if (!r.pack) return { problems: errors.length ? errors : ['is no mascot'] };
   if (r.from !== 'mascot') return { problems: ['is no .mascot yet. Open it in the workshop and send in what that saves'] };
   const { pack, mascot } = r,
@@ -156,7 +159,7 @@ export async function look(bytes) {
       pictures.push({ group: 'The drawings in the file', name: f.name, png: png([{ w: p.width, h: p.height, data: p.data }]) });
     }
   }
-  const idle = played(pack, pack.states.idle[0], 'plain', 12),
+  const idle = played(pack, pack.states.idle[0], 'plain', 'own', 12),
     b = boxOf(
       pack.W,
       idle.map(x => x.px),
