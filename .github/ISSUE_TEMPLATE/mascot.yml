@@ -23,7 +23,7 @@ body:
     validations:
       required: true
   - type: checkboxes
-    id: yes
+    id: agreed
     attributes:
       label: Before you send it
       options:

@@ -43,6 +43,14 @@ test('the form asks what is read', () => {
     assert.ok(s.includes(x), x);
 });
 
+test('no form has a word GitHub takes for true or false', () => {
+  /* it reads a bare yes as true, and then shows an empty issue instead of the form */
+  for (const f of readdirSync(new URL('../.github/ISSUE_TEMPLATE/', import.meta.url))) {
+    const s = readFileSync(new URL(`../.github/ISSUE_TEMPLATE/${f}`, import.meta.url), 'utf8');
+    assert.doesNotMatch(s, /^[ -]*(?!required|blank_issues_enabled)\w+: *(yes|no|on|off|true|false|y|n)\s*$/im, f);
+  }
+});
+
 test('a mascot is drawn, all of it', async () => {
   const r = await look(starter());
   assert.deepEqual(r.problems, []);
