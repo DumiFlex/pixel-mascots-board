@@ -1,0 +1,12 @@
+{
+  "private": true,
+  "type": "module",
+  "prettier": {
+    "singleQuote": true,
+    "printWidth": 130,
+    "arrowParens": "avoid"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

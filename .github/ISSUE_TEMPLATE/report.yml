@@ -1,0 +1,15 @@
+name: Something is wrong with a mascot
+description: It is yours and you want it down, it is copied, or it isn’t nice.
+body:
+  - type: input
+    id: which
+    attributes:
+      label: Which one?
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong?
+    validations:
+      required: true

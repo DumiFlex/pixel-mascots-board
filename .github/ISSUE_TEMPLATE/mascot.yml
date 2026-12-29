@@ -1,0 +1,33 @@
+name: Put a mascot on the board
+description: One you made yourself in the workshop.
+labels: [waiting]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The [workshop](https://dumiflex.github.io/pixel-mascots/make.html#home) saves the right file: go to **Take it home** and press **Send it in**.
+        Everybody can see what you send here. A minute later the pictures of your mascot are below, and it goes up once it has been looked at.
+  - type: upload
+    id: file
+    attributes:
+      label: The mascot file
+      description: The zip that the workshop saved. If you have a .mascot, change the end of its name to .zip.
+    validations:
+      required: true
+      accept: '.zip'
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it?
+      options: [Animal, Monster, Robot, Something else]
+    validations:
+      required: true
+  - type: checkboxes
+    id: yes
+    attributes:
+      label: Before you send it
+      options:
+        - label: I made it myself, and it isn’t somebody else’s character.
+          required: true
+        - label: Others may use it, change it and share it, as long as they say who made it ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+          required: true

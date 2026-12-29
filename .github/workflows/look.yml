@@ -1,0 +1,71 @@
+name: Look at a mascot
+
+# Somebody sent one in, or changed what they sent. The first job reads the file and draws its pictures, with no rights at
+# all. The second one never opens the file, it only keeps what the first one made and answers.
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+
+permissions: {}
+
+concurrency:
+  group: look-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  look:
+    if: github.event.issue.state == 'open' && contains(github.event.issue.body, '### The mascot file')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: DumiFlex/pixel-mascots
+          ref: main
+          path: player
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: node tools/run.mjs look out
+      - uses: actions/upload-artifact@v7
+        with:
+          name: looked
+          path: out
+          retention-days: 3
+
+  show:
+    needs: look
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: DumiFlex/pixel-mascots
+          ref: main
+          path: player
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: looked
+          path: out
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: node tools/run.mjs show out
+        env:
+          GH_TOKEN: ${{ github.token }}

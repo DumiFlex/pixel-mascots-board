@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: A problem with the workshop or the mascots themselves
+    url: https://github.com/DumiFlex/pixel-mascots/issues
+    about: That belongs to the main repository.

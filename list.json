@@ -1,0 +1,29 @@
+{
+ "mascots": [
+  {
+   "id": "morel",
+   "name": "Morel",
+   "about": "A mushroom. Good to bounce on",
+   "by": "DumiFlex",
+   "stamp": "8361348ab193",
+   "picture": {
+    "w": 32,
+    "h": 32,
+    "frames": 4,
+    "ms": [
+     650,
+     520,
+     650,
+     130
+    ],
+    "feet": [
+     16,
+     31
+    ]
+   },
+   "kind": "else",
+   "issue": 0,
+   "login": "DumiFlex"
+  }
+ ]
+}
