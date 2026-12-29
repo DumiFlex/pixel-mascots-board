@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { put, read, take, taken } from '../tools/board.mjs';
 import { lookAtClothes } from '../tools/clothes.mjs';
-import { KINDS, look, png } from '../tools/mascot.mjs';
+import { BUILT, KINDS, look, png } from '../tools/mascot.mjs';
 import { asked, fenced, no, plain, shown } from '../tools/said.mjs';
 import { unzip, zip } from '../player/player/open.js';
 import { decode } from '../player/tools/starter.mjs';
@@ -162,7 +162,7 @@ test('clothes are drawn on everybody they are for', async () => {
   const r = await lookAtClothes(hat(), 'mira');
   assert.deepEqual(r.problems, []);
   assert.deepEqual([r.entry.id, r.entry.by, r.entry.parts, r.entry.for], ['red-hat', 'mira', ['head'], undefined]);
-  assert.equal(r.pictures.filter(p => p.group === 'On everybody it is for').length, 8);
+  assert.equal(r.pictures.filter(p => p.group === 'On everybody it is for').length, BUILT.length - 1);
   const { w, h, frames, ms } = r.entry.picture,
     p = await decode(r.still),
     q = await decode(r.piece);

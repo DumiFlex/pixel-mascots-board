@@ -62,8 +62,8 @@ const pieceOf = (c, who) =>
 
 const sum = s => [...s].reduce((n, x) => (n * 31 + x.charCodeAt(0)) >>> 0, 7);
 /* who is in the photo: always the same one for the same clothes, and somebody they are easy to see on. Salty's stone hardly
-   changes its colour, Moby has his neck at the tail, and Nook's smoke makes the photo so high that a hat is tiny */
-const HARD = { cobble: /^colour$/, moby: /neck/, nook: /head/ };
+   changes its colour, Moby has his neck at the tail, Lump his behind the paws, and Nook's smoke makes the photo so high that a hat is tiny */
+const HARD = { cobble: /^colour$/, moby: /neck/, lump: /neck/, nook: /head/ };
 const model = (c, l) => {
   const parts = partsOf(c).join(),
     good = l.filter(p => !HARD[p.id]?.test(parts)),
