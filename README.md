@@ -1,6 +1,10 @@
 # The pinboard
 
+<<<<<<< HEAD
 The mascots and clothes people made for [Pixel mascots](https://github.com/DumiFlex/pixel-mascots), as they hang on
+=======
+The mascots people made for [Pixel mascots](https://github.com/DumiFlex/pixel-mascots), as they hang on
+>>>>>>> origin/main
 [the pinboard](https://mascots.dumiflex.dev/board.html). Each one was looked at before it went up.
 
 ## Put yours up
