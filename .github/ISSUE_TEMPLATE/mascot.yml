@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        The [workshop](https://dumiflex.github.io/pixel-mascots/make.html#home) saves the right file: go to **Take it home** and press **Send it in**.
+        The [workshop](https://mascots.dumiflex.dev/make.html#home) saves the right file: go to **Take it home** and press **Send it in**.
         Everybody can see what you send here. A minute later the pictures of your mascot are below, and it goes up once it has been looked at.
   - type: upload
     id: file
