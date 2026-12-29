@@ -1,0 +1,26 @@
+name: Put clothes on the board
+description: A hat, something for the neck or other colours you made for the mascots.
+labels: [waiting]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        [Dress them](https://mascots.dumiflex.dev/dress.html) saves the right file: press **Send it in** at the end of the page.
+        Everybody can see what you send here. A minute later the pictures of everybody wearing it are below, and it goes up once it has been looked at.
+  - type: upload
+    id: file
+    attributes:
+      label: The clothes file
+      description: The zip that the page saved. If you have a .mascot, change the end of its name to .zip.
+    validations:
+      required: true
+      accept: '.zip'
+  - type: checkboxes
+    id: agreed
+    attributes:
+      label: Before you send it
+      options:
+        - label: I made it myself, and there is no logo and nobody else’s character on it.
+          required: true
+        - label: Others may use it, change it and share it, as long as they say who made it ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+          required: true

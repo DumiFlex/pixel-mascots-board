@@ -1,6 +1,6 @@
 name: Board
 
-# The label "on the board" puts a mascot up, and taking it off takes it down. Then the board goes online.
+# The label "on the board" puts a mascot or clothes up, and taking it off takes it down. Then the board goes online.
 
 on:
   issues:
@@ -52,7 +52,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
       - if: github.event_name != 'issues' || steps.run.outputs.changed
-        run: mkdir site && cp -r list.json mascots page/index.html site/
+        run: mkdir site && cp -r list.json mascots clothes page/index.html site/
       - if: github.event_name != 'issues' || steps.run.outputs.changed
         uses: actions/configure-pages@v6
       - if: github.event_name != 'issues' || steps.run.outputs.changed

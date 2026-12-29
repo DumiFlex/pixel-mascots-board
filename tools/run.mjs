@@ -6,7 +6,8 @@ import { execFileSync } from 'node:child_process';
 import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { put, read, take, taken } from './board.mjs';
+import { LISTS, put, read, take, taken } from './board.mjs';
+import { lookAtClothes } from './clothes.mjs';
 import { look } from './mascot.mjs';
 import { LABEL, NOT_AGREED, NO_FILE, asked, no, plain, shown } from './said.mjs';
 
@@ -46,23 +47,33 @@ async function download(url) {
 async function lookAt() {
   mkdirSync(out, { recursive: true });
   const done = x => writeFileSync(join(out, 'result.json'), JSON.stringify(x));
-  const { file, kind, agreed } = asked(issue.body);
-  if (!file) return done({ answer: NO_FILE });
+  const { what, file, kind, agreed } = asked(issue.body);
+  if (!file) return done({ answer: NO_FILE[what] });
   if (!agreed) return done({ answer: NOT_AGREED });
   const bytes = await download(file);
   if (!bytes) return done({ answer: no(['The file is larger than 8 MB.']) });
-  const { problems, entry, file: tidy, still, words, tips, pictures } = await look(bytes);
+  const {
+    problems,
+    entry,
+    file: tidy,
+    still,
+    piece,
+    words,
+    tips,
+    pictures,
+  } = what === 'clothes' ? await lookAtClothes(bytes, issue.user.login) : await look(bytes);
   if (problems.length) return done({ answer: no(problems) });
-  if (taken(read('.'), entry.id, issue.user.login))
+  if (taken(read('.', what), entry.id, issue.user.login))
     return done({
       answer: no([`There is a ${entry.name} on the board already. Give yours another name, or another id in the text inside.`]),
     });
-  writeFileSync(join(out, 'mascot.mascot'), tidy);
-  writeFileSync(join(out, 'still.png'), still);
+  const files = { '.mascot': tidy, '.png': still, '-piece.png': piece };
+  for (const end of LISTS[what]) writeFileSync(join(out, `up${end}`), files[end]);
   writeFileSync(join(out, 'words.txt'), words.join('\n'));
   pictures.forEach((p, i) => writeFileSync(join(out, `${i + 1}.png`), p.png));
   done({
-    entry: { ...entry, by: entry.by || issue.user.login, kind, issue: n, login: issue.user.login },
+    what,
+    entry: { ...entry, by: entry.by || issue.user.login, ...(what === 'mascots' && { kind }), issue: n, login: issue.user.login },
     words,
     tips,
     pictures: pictures.map(({ group, name }) => ({ group, name })),
@@ -114,7 +125,7 @@ const tidy = async () => {
   if (await api('GET', `branches/${WAITING}`)) push('.', '--delete', WAITING);
 };
 const changed = text => {
-  git('.', 'add', 'list.json', 'mascots');
+  git('.', 'add', 'list.json', ...Object.keys(LISTS));
   commit('.', text);
   push('.', 'HEAD:main');
   appendFileSync(process.env.GITHUB_OUTPUT, 'changed=true\n');
@@ -136,20 +147,20 @@ async function board() {
   };
   if (!owner) return back();
   if (!(await api('GET', `branches/${WAITING}`)))
-    return back('There is nothing to put up here. A mascot is looked at first, and its pictures are in an answer.');
+    return back('There is nothing to put up here. What is sent in is looked at first, and its pictures are in an answer.');
   const dir = mkdtempSync(join(tmpdir(), 'waiting-'));
   git('.', 'fetch', '-q', '--depth=1', `https://github.com/${repo}.git`, WAITING);
   git('.', 'worktree', 'add', '-q', '--detach', dir, 'FETCH_HEAD');
   const get = f => readFileSync(join(dir, f));
   if (Date.parse(issue.updated_at) - Number(get('at.txt')) < FRESH)
     return back('A new file came in just now. Look at the newest pictures, and then set the label again.');
-  const { entry } = JSON.parse(get('result.json'));
-  if (taken(read('.'), entry.id, entry.login))
+  const { what = 'mascots', entry } = JSON.parse(get('result.json'));
+  if (taken(read('.', what), entry.id, entry.login))
     return back(`Somebody else’s ${plain(entry.name)} went up in the meantime. This one needs another name.`);
-  put('.', entry, get('still.png'), get('mascot.mascot'));
+  put('.', entry, Object.fromEntries(LISTS[what].map(end => [end, get(`up${end}`)])), what);
   changed(`put ${entry.id} up`);
   await say(
-    `${plain(entry.name)} is on the board. Give it two or three minutes: https://mascots.dumiflex.dev/board.html#${entry.id}\n\nThank you for sending it in! To change it later, send it in again under the same name.`,
+    `${plain(entry.name)} is on the board. Give it two or three minutes: https://mascots.dumiflex.dev/board.html#${what === 'clothes' ? 'clothes/' : ''}${entry.id}\n\nThank you for sending it in! To change it later, send it in again under the same name.`,
   );
   await api('PATCH', `issues/${n}`, { state: 'closed', state_reason: 'completed' });
   await tidy();

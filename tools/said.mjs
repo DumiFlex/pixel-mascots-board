@@ -17,8 +17,10 @@ export function asked(body) {
       }),
   );
   const boxes = (l['Before you send it'] || '').split('\n').filter(x => /^- \[/.test(x));
+  const what = 'The clothes file' in l ? 'clothes' : 'mascots';
   return {
-    file: (l['The mascot file'] || '').match(FILE)?.[0],
+    what,
+    file: (l['The mascot file'] || l['The clothes file'] || '').match(FILE)?.[0],
     kind: Object.hasOwn(KINDS, l['What is it?'] || '') ? KINDS[l['What is it?']] : 'else',
     agreed: boxes.length >= 2 && boxes.every(x => /^- \[x\]/i.test(x)),
   };
@@ -43,7 +45,10 @@ export function fenced(lines) {
 const AGAIN =
   'You can change the file: press the three dots at the top, then Edit, and put the new one in. It is looked at again by itself.';
 export const no = problems => `This one can’t go on the board yet:\n\n${fenced(problems)}\n\n${AGAIN}`;
-export const NO_FILE = `There is no mascot in this. Drop the zip that the workshop saved into the form. ${AGAIN}`;
+export const NO_FILE = {
+  mascots: `There is no mascot in this. Drop the zip that the workshop saved into the form. ${AGAIN}`,
+  clothes: `There are no clothes in this. Drop the zip that the page saved into the form. ${AGAIN}`,
+};
 export const NOT_AGREED = `Both boxes at the end of the form have to be ticked. ${AGAIN}`;
 
 /* pictures: [{ group, name }], in the order of their files 1.png, 2.png and so on, all under `at` */

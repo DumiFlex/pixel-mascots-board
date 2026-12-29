@@ -1,4 +1,4 @@
-name: Look at a mascot
+name: Look at what was sent in
 
 # Somebody sent one in, or changed what they sent. The first job reads the file and draws its pictures, with no rights at
 # all. The second one never opens the file, it only keeps what the first one made and answers.
@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   look:
-    if: github.event.issue.state == 'open' && contains(github.event.issue.body, '### The mascot file')
+    if: github.event.issue.state == 'open' && (contains(github.event.issue.body, '### The mascot file') || contains(github.event.issue.body, '### The clothes file'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
