@@ -1,32 +1,6 @@
 {
  "mascots": [
   {
-   "id": "biscuit",
-   "name": "Biscuit",
-   "about": "Lives behind the kettle",
-   "by": "Mira",
-   "stamp": "d410b644fe34",
-   "picture": {
-    "w": 42,
-    "h": 40,
-    "frames": 5,
-    "ms": [
-     960,
-     480,
-     960,
-     120,
-     480
-    ],
-    "feet": [
-     24,
-     39
-    ]
-   },
-   "kind": "animal",
-   "issue": 1,
-   "login": "DumiFlex"
-  },
-  {
    "id": "morel",
    "name": "Morel",
    "about": "A mushroom. Good to bounce on",
