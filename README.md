@@ -1,11 +1,11 @@
 # The pinboard
 
 The mascots people made for [Pixel mascots](https://github.com/DumiFlex/pixel-mascots), as they hang on
-[the pinboard](https://dumiflex.github.io/pixel-mascots/board.html). Each one was looked at before it went up.
+[the pinboard](https://mascots.dumiflex.dev/board.html). Each one was looked at before it went up.
 
 ## Put yours up
 
-1. Make it in [the workshop](https://dumiflex.github.io/pixel-mascots/make.html).
+1. Make it in [the workshop](https://mascots.dumiflex.dev/make.html).
 2. Under **Take it home**, press **Send it in**. That saves a zip and opens the form here.
 3. Drop the zip into the form and send it.
 

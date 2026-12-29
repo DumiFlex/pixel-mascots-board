@@ -149,7 +149,7 @@ async function board() {
   put('.', entry, get('still.png'), get('mascot.mascot'));
   changed(`put ${entry.id} up`);
   await say(
-    `${plain(entry.name)} is on the board. Give it two or three minutes: https://dumiflex.github.io/pixel-mascots/board.html#${entry.id}\n\nThank you for sending it in! To change it later, send it in again under the same name.`,
+    `${plain(entry.name)} is on the board. Give it two or three minutes: https://mascots.dumiflex.dev/board.html#${entry.id}\n\nThank you for sending it in! To change it later, send it in again under the same name.`,
   );
   await api('PATCH', `issues/${n}`, { state: 'closed', state_reason: 'completed' });
   await tidy();
