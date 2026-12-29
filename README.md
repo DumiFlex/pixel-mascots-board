@@ -21,6 +21,7 @@ It has to be your own character, and nothing that would upset somebody.
   exactly as it was shown, and closes the issue. Only the owner's label counts.
 - Taking the label off takes it down, also when the issue is closed.
 - Not wanted? Close the issue without the label.
+- The label **waiting** comes and goes by itself.
 
 Nothing in a file is ever run. `tools/mascot.mjs` reads it the way every app does, with the player from the main repository,
 and only that tidy copy goes up. `list.json` says what is on the board, `mascots/` has the photo and the file of each.

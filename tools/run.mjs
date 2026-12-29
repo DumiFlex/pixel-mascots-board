@@ -108,7 +108,11 @@ const push = (dir, ...a) => {
     },
   });
 };
-const tidy = async () => (await api('GET', `branches/${WAITING}`)) && push('.', '--delete', WAITING);
+/* nothing is waiting any more: neither the branch nor the label */
+const tidy = async () => {
+  await api('DELETE', `issues/${n}/labels/waiting`);
+  if (await api('GET', `branches/${WAITING}`)) push('.', '--delete', WAITING);
+};
 const changed = text => {
   git('.', 'add', 'list.json', 'mascots');
   commit('.', text);
